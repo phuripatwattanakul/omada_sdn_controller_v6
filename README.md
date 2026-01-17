@@ -106,7 +106,9 @@ Um die Installtion von Omada SDN Controller v6 zu starten führen wir den folgen
 sudo omada-install.sh
 ```
 Den Downloadlink finden wir auf der Downloadseite von TP-Link unter
+
 LINK
+
 Der auszuführende Befehl um den Omada SDN Controller v6.0.0.25 sollte dann folgendermaßen aussehen:
 ```bash
 sudo omada-install.sh
