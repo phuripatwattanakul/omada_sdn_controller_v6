@@ -84,9 +84,22 @@ sudo apt update && sudo apt upgrade -y
 Wichtig: Wir aktuallisieren unser Sytsem NICHT auf eine neue Hauptversion.
 
 ### Die Scripte werden nun angelegt
+Mun werden die Scripte angelegt und ausführbar gemacht. Dies ist mit 3x Kopieren und 3x Einfügen je Script schnell erledigt.
+Wenn das Beta-Updatescript nicht benötigt wird, ist schneller am Ziel. Jetzt aber mal Schritt für Schritt.
 
-#### Installationsscript
-
+#### Script 1 - Installationsscript
+Das Installationsscript hat die Aufgabe den Omada SDN Controller v6 mit allen benötigten Abhängikeiten zu installieren.
+Als erstes erstellen wir das Installationsscript
 ```bash
-apt update -y
+sudo nano omada-install.sh
 ```
+Den Inhalt von Script-1 komplett kopieren und in die erstellte Datei einfühen.
+Mit Strg+O speichern und mit Strg+x die Datei schließen.
+
+Ausführbar machen der Installationsdatei
+```bash
+sudo nano omada-install.sh
+```
+
+
+
