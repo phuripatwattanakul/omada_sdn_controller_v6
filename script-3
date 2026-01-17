@@ -1,0 +1,94 @@
+#!/bin/bash
+
+# Beta-Update-Skript zum Updaten des TP-Link Omada SDN Controllers Version 6
+# Aktualisiert für die Kompatibilität mit Ubuntu 22.04
+#
+# Das Script-Set besteht aus 3 Teilen.
+# 1. Das Installations-Script zur Installation des TP-Link Omada SDN Controller mit den Abhängigkeiten
+# 2. Das Update-Script, um den Omada SDN Controller einfacher upzudaten
+# 3. Das Beta-Update-Script, um den Omada SDN Controller auf eine Betaversion upzudaten
+
+
+set -e  # Bei einem Fehler beenden
+
+# Funktion zur Anzeige von Meldungen
+log() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1"
+}
+
+# Überprüfung, ob das Programm als Root ausgeführt wird
+if [ "$(id -u)" -ne 0 ]; then
+    log "Dieses Script muss als Root ausgeführt werden. Bitte benutze sudo."
+    exit 1
+fi
+
+# Sicherheitsabfrage mit Bestätigung
+echo "Mit diesem Script soll eine Betaversion des Omada SDN Controller installiert werden."
+echo "Bei einer Betaversion handelt es sich um eine Version, welche lauffähig ist,"
+echo "allerdings fehlerbehaftet sein kann, unvorhergesehen Fehler verursacht, falsche Darstellungen zeigt,"
+echo "fehlerhafte Übersetzungen aufweist oder gar nur eingeschränkte neue Funktionen hat."
+echo "Betaversionen sollten daher NIEMALS in einer produktiven Umgebung eingesetzt werden."
+
+read -r -p "Soll der Updatevorgang jetzt wirklich fortgesetzt werden? (j/n): " antwort
+case "$antwort" in
+    [Jj]* ) echo "Der Updatevorgang wird fortgesetzt...";;
+    [Nn]* ) echo "Der Updatevorgang wird abgebrochen."; exit;;
+    * ) echo "Durch eine ungültige Eingabe wurde der Updatevorgang abgebrochen."; exit 1;;
+esac
+
+echo "Es wurde bestätigt, dass ein Update auf eine Betaversion durchgeführt werden soll. Der Vorgang wird nun fortgesetzt."
+
+log "Starte das Update, um die gewünsche Betaversion des Omada SDN Controller zu Installieren..."
+
+# Stope den Omada SDN Controller
+log "Der Vorgang, um den laufenden Omada SDN Controller zu Stopen wird gestartet..."
+tpeap stop
+
+# Status des Omada SDN Conroller prüfen
+log "Um einen Fehler auszuschließen, wird der Status des Omada SDN Controller erneut geprüft..."
+tpeap status
+
+# Download-URL des Omada SDN Controller anfordern
+if [ "$#" -ne 1 ]; then
+  log "Beim Starten des Scripts muss die Download-URL der gewünschten Omada SDN Controller BETA Version (.deb.zip) angegeben werden."
+  log "Das Script z.B. mit sudo ./omada-update-beta.sh https://static.tp-link.com/upload/beta/2026/202601/20260109/Omada_Network_Application_v6.1.0.18_linux_x64_20260109092432.deb.zip starten."
+  exit 1
+fi
+
+OMADA_URL=$1
+
+# Herunterladen der Omada SDN Controller Beta
+log "Das Herunterladen der Betaversion des Omada SDN Controller wird vorbereitet..."
+OMADA_BETA="/tmp/omada_controller_update_beta.deb.zip"
+OMADA_ZIP="/tmp/omada_controller_update_beta.deb.zip"
+OMADA_DEB="/tmp/omada_controller_update_beta.deb"
+
+# Verschieben und Umbennenen der Omada SDN Controller Beta
+log "Der Downloadvorgang wird einen Moment dauern..."
+wget -O "$OMADA_BETA" "$OMADA_URL"
+
+# Entpacken der Omada SDN Controller Beta
+log "Das heruntergeladene Zip-Archiv wird nun entpackt und die Datei wird umbenannt..."
+unzip -p "$OMADA_BETA" > "$OMADA_DEB"
+
+# Starte Update des Omada SDN Controller
+log "Der Beta Updatevorgang des Omada SDN Controller wird gestatet..."
+apt install -y "$OMADA_DEB"
+
+#Starte Omada SDN Controller
+log "Zur Sicherheit Starten wir den Omada SDN Controller gesondert (Es kam schon vor, dass nach dem Update der Omada SDN Controller nicht selbständig gestartet ist)..."
+tpeap start
+
+# Omada SDN Controller Status prüfen
+log "Letze Statusprüfung, dass der Omada SDN Controller funktioniert..."
+tpeap status
+
+log "Omada SDN Controller wurde erfolgreich auf eine Beta-Version aktualisiert!"
+log "Du kannst mit http://$(hostname -I | awk '{print $1}'):8088 auf den Controller zugreifen."
+log "Sollte der Omada SDN Controller nicht erreichbar sein, überprüfe für mehr Informationen die Protokolle unter /opt/tplink/EAPController/logs/ ."
+
+# Das ursprünglichen Dateien werden nun gelöscht
+log "Um die Datenmenge auf dem System gering zu halten, wird das heruntergeladene Archiv und die Installationsdatei jetzt unwiederruflich gelöscht..."
+rm "$OMADA_ZIP" "$OMADA_DEB"
+
+log "Der Updatevorgang auf eine Omada SDN Controller Betaversion ist abgeschlossen."
