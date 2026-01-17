@@ -1,0 +1,83 @@
+#!/bin/bash
+
+# Installations-Skript zur Installation des TP-Link Omada SDN Controllers Version 6 mit den Abhängigkeiten
+# Aktualisiert für die Kompatibilität mit Ubuntu 22.04
+#
+# Das Script-Set besteht aus 3 Teilen.
+# 1. Das Installations-Script zur Installation des TP-Link Omada SDN Controller mit den Abhängigkeiten
+# 2. Das Update-Script, um den Omada SDN Controller einfacher upzudaten
+# 3. Das Beta-Update-Script, um den Omada SDN Controller auf eine Betaversion upzudaten
+
+set -e  # Bei einem Fehler beenden
+
+# Funktion zur Anzeige von Meldungen
+log() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1"
+}
+
+# Überprüfung, ob das Programm als Root ausgeführt wird
+if [ "$(id -u)" -ne 0 ]; then
+    log "Dieses Script muss als Root ausgeführt werden. Bitte benutze sudo."
+    exit 1
+fi
+
+log "Starte die Installation des Omada SDN Controller..."
+
+# Paketlisten aktualisieren und erste Abhängigkeiten installieren
+log "Aktualisierung der Packlisten und Installierung der benötigten Abhängigkeiten..."
+apt update
+apt install -y openssh-server openjdk-17-jre-headless jsvc curl gnupg2 wget
+
+# MongoDB Installation
+log "MongoDB einrichten..."
+
+# Um den öffentlichen GPG-Schlüssel von MongoDB zu importieren, folgenden Befehl ausführen
+curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor
+
+# Erstellen die Listendatei für Ubuntu 24.04 (Noble)
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
+
+# Aktuallisiere erneut die Paketliste und installiere MongoDB
+log "Installation von MongoDB 8.0..."
+apt-get update
+apt-get install -y mongodb-org
+
+# Starte und aktiviere den MongoDB Service
+log "Starten und Aktivieren des MongoDB-Dienstes..."
+systemctl start mongod.service
+systemctl enable mongod
+
+# Überprüfen des MongoDB-Status
+log "Überprüfen des MongoDB-Status..."
+systemctl status mongod --no-pager
+
+# Download-URL des Omada SDN Controller anfordern
+if [ "$#" -ne 1 ]; then
+  log "Beim Starten des Scriptes muss die Download-URL der gewünschten Omada SDN Controller Version angegeben werden"
+  log "Das Script z.B. mit sudo ./omada-install.sh https://static.tp-link.com/upload/software/2025/202512/20251203/omada_v6.0.0.25_linux_x64_20251120205747.deb starten"
+  exit 1
+fi
+
+OMADA_URL=$1
+
+# Herunterladen des Omada SDN Controller
+log "Herunterladen des neuesten Omada SDN Controller..."
+OMADA_DEB="/tmp/omada_controller.deb"
+
+# Verschieben und Umbennenen des Omada SDN Controller Archives
+log "Der Downloadvorgang wird einen Moment dauern..."
+wget -O "$OMADA_DEB" "$OMADA_URL"
+
+# Starte die Installation des Omada SDN Controller
+log "Installation des Omada SDN Controller..."
+apt install -y "$OMADA_DEB"
+
+# Omada SDN Controller Status prüfen
+log "Letze Statusprüfung, dass der Omada SDN Controller funktioniert..."
+tpeap status
+
+log "Omada SDN Controller wurde erfolgreich installiert!"
+log "Du kannst mit http://$(hostname -I | awk '{print $1}'):8088 auf den Controller zugreifen."
+log "Sollte der Omada SDN Controller nicht erreichbar sein, überprüfe für mehr Informationen die Protokolle unter /opt/tplink/EAPController/logs/ ."
+
+log "Der Omada SDN Controller Installationsvorgang ist abgeschlossen."
