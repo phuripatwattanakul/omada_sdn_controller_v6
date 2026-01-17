@@ -49,7 +49,7 @@ Die hier aufgelisteten Hardwaresysteme setze ich selbst bei meinen Tests ein. Si
 Ich habe natürlich noch viele weitere Systeme z.B. das NUC DN2820FYK mit 8 GB aus dem Jahr 2014, um zu testen was darauf noch lauffähig ist (Omada SDN Controller v6 mit Windows 10 ist lauffähig, mir allerdings doch etwas zu träge) und setze diese auch weiterhin als Testsysteme ein.
 Für total überdimensionierte Tests setze ich auch ein System mit einem Ultra 9 Prozessor 285K, 128 GB DDR-5 RAM und einer NVME M.2 SSD WD SN700 2 TB ein (dieses System ist natürlich bezüglich des Stromverbrauches absolut nicht empfehlenswert).
 
-Von den oben genannten Sytemen bevorzuge ich die Rasperry Pi's und das DreamQuest Mini Plus. Alle 3 Geräte kann ich problemlos mit meinem Switch per POE mit Stromversorgen (ein entsprechender Adapter wird allerdings benötigt). Bei mir aktiv im Einsatz ist das DreamQuest Mini Plus (N95) mit 12 GB LPDDR 5 Ram und einer NVME M.2 SSD (WD Red SN 250 GB) mit einem Stromverbrauch von 6-14 Watt. Zum Testen der Clustermöglichkeit des Omada SDN Controller v6 setzte ich ein weiteres DreamQuest Mini Plus System ein.
+Von den oben genannten Sytemen bevorzuge ich die Rasperry Pi's und das DreamQuest Mini Plus. Alle 3 Systeme kann ich problemlos mit meinem Switch per POE mit Stromversorgen (ein entsprechender Adapter wird allerdings benötigt). Bei mir aktiv im Einsatz ist das DreamQuest Mini Plus (N95) mit 12 GB LPDDR 5 Ram und einer NVME M.2 SSD (WD Red SN 250 GB) mit einem Stromverbrauch von 6-14 Watt. Zum Testen der Clustermöglichkeit des Omada SDN Controller v6 setzte ich ein weiteres DreamQuest Mini Plus System ein.
 
 ### Software:
  - Ubuntu 22.04
