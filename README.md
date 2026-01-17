@@ -93,7 +93,7 @@ Als erstes erstellen wir das Installationsscript
 ```bash
 sudo nano omada-install.sh
 ```
-Den Inhalt von Script-1 komplett kopieren und in die erstellte Datei einfühen.
+Den Inhalt von Script-1 komplett kopieren und in die erstellte Datei einfügen.
 Mit Strg+O speichern und mit Strg+x die Datei schließen.
 
 Ausführbar machen der Installationsdatei
@@ -101,5 +101,13 @@ Ausführbar machen der Installationsdatei
 sudo nano omada-install.sh
 ```
 
-
-
+Um die Installtion von Omada SDN Controller v6 zu starten führen wir den folgenden Befehl mit dem angehängtem URL-Downloadlink aus.
+```bash
+sudo omada-install.sh
+```
+Den Downloadlink finden wir auf der Downloadseite von TP-Link unter
+LINK
+Der auszuführende Befehl um den Omada SDN Controller v6.0.0.25 sollte dann folgendermaßen aussehen:
+```bash
+sudo omada-install.sh
+```
