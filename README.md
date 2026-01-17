@@ -15,33 +15,45 @@ Jeglichen Installationsaufwand auf einem neuen Hardwaresystem wollte ich so schn
 
 Die einzelnen Scripte:
 
+
 Script 1 - Installationsscript:
+
 Das Installationsscript installiert den Omada SDN Controller ab Version 6 auf ein neues System. Es beinhaltet die benötigten Abhängikeiten (openssh-server, openjdk-17-jre-headless, jsvc, curl, gnupg2, wget), installiert die benötigte Datenbank MongoDB 8.0 und startet alle Dienste. Somit ist nach der Installation nur noch der Zugriff über den Browser notwendig.
 
 Script 2 - Updatescript:
+
 Das Updatescript setzt voraus, dass der Omada SDN Controller v6 bereits lauffähig auf dem System installiert ist. Das Script stopt und überprüft den laufenden Prozess des Omada SDN Controller, startet das Update auf die neue gewünsche Version und startet danach den Omada SDN Controller neu.
 
 Script 3 - BETA-Updatescript:
+
 Das BETA-Updatescript setzt ebenfalls voraus, dass der Omada SDN Controller v6 bereits lauffähig auf dem System installiert ist. Das Script stopt und überprüft den laufenden Prozess des Omada SDN Controller, startet das Update auf die neue gewünsche BETA-Version und startet danach den Omada SDN Controller neu.
 Da Betaversionen allerdings immer als ein gepacktes Archiv (ich nutze immer die Zip-Archive) vorhanden ist, ist es hier nötig dieses Archiv vor der Installation zu entpacken. Dieser Vorgang wird automatisch innerhalb des Scriptes dabei erledigt.
 
 Warum Script 2 und Script 3 getrennt:
+
 Wer BETA-Verionen einsetzt und testet weiss, dass es sich bei einer Betaversion um eine Version handelt die lauffähig ist,
 allerdings
+
 
 - fehlerbehaftet sein kann
 - unvorhergesehen Fehler verursacht
 - falsche Darstellungen zeigt
 - fehlerhafte Übersetzungen aufweist
 - eingeschränkte neue Funktionen hat.
-  
+
+
 Betaversionen sollten daher NIEMALS in einer produktiven Umgebung eingesetzt werden und deshalb habe ich diese Scripte getrennt behandelt.
 
 
 Voraussetzungen:
+
+
 Die hier aufgelisteten Hardwaresysteme setze ich selbst bei meinen Tests ein. Sie sind von der Leiszung her von gut bis hervorragend einzustufen, in der Anschaffung preislich akzeptabel und im Stromverbrauch sparsam.
 
+
 Hardware:
+
+
 Raspberry Pi 4 - 4 GB und 8 GB - MicroSD 32 GB und höher
 Raspberry Pi 5 - 8 GB und 16 GB - MicroSD 32 GB oder NVME M.2 SSD (z.B. WD Red SN700 250 GB) und höher
 DreamQuest Mini Plus (N95) - 8 GB und 12 GB - NVME M.2 SSD (z.B. WD Red SN700 250 GB) und höher
@@ -52,6 +64,9 @@ Für total überdimensionierte Tests setze ich auch ein System mit einem Ultra 9
 
 Von den oben genannten Sytemen bevorzuge ich die Rasperry Pi's und das DreamQuest Mini Plus. Alle 3 Geräte kann ich problemlos mit meinem Switch per POE mit Stromversorgen (ein entsprechender Adapter wird allerdings benötigt). Bei mir aktiv im Einsatz ist das DreamQuest Mini Plus (N95) mit 12 GB LPDDR 5 Ram und einer NVME M.2 SSD (WD Red SN 250 GB) mit einem Stromverbrauch von 6-14 Watt. Zum Testen der Clustermöglichkeit des Omada SDN Controller v6 setzte ich ein weiteres DreamQuest Mini Plus System ein.
 
+
 Software:
+
+
 Ubuntu 22.04
 
