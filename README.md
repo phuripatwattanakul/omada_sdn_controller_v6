@@ -77,7 +77,7 @@ sudo usermod -aG sudo benutzername
 
 ### Hier beginnt die eigentliche Vorgehensweise
 
-Als erstes sollten wir das System auf den aktuellsten Stand bringen. Dies erledigen wir mit folgendem Befehl:
+Als erstes sollten wir das System auf einen aktuellsten Stand bringen. Dies erledigen wir mit folgendem Befehl:
 ```bash
 sudo apt update && sudo apt upgrade -y
 ```
