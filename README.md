@@ -70,3 +70,8 @@ Software:
 
 Ubuntu 22.04
 
+
+Vorgehensweise:
+
+
+Für jedes Script muss über das Terminal eine entsprechende Datei angelegt und ausfürhrbar gebacht werden. 
