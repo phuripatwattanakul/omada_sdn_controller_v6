@@ -1,4 +1,4 @@
-# Omada SDN Controller v6 Installation und spätere Updates per Script
+# Omada SDN Controller v6 Installation und spätere Updates per Skript
 Mit diesen einfachen Bash Skripten kann der Omada SDN Controller ab der Version 6 installiert und aktualisiert werden.
 
 > [!NOTE]
@@ -14,9 +14,10 @@ Ich selbst teste und experimentiere sehr viel mit dem Omada SDN Controller auf v
 Allerdings nervte mich die ständige Neuinstallation und das Durchführen der Updates.
 Deshalb entschloss ich mich, nach einer einfachen und simplen Möglichkeit zu suchen, diesen Aufwand zu Minimieren und weitgehend zu Automatisieren.
 Entstanden sind daher 2 Skripte für die Installation und Aktualisierung.
-Ein 3. Script kam hinzu, da ich auch sehr gerne die zukünftige Neuerungen in Betaversionen teste.
+Ein drittes Skript kam hinzu, da ich auch sehr gerne die zukünftige Neuerungen in Betaversionen teste.
 
-Jeglichen Installationsaufwand auf einem neuen Hardwaresystem wollte ich so schnell wie möglich und mit wenig Aufwand erledigen können.
+Jeglichen Installationsaufwand auf einem neuen Hardwaresystem wollte ich so schnell wie möglich und mit wenig Aufwand erledigen können,
+auch wenn ich selbst kein Linux-Profi bin und vom Coden so gut wie keine Ahnung habe (Ich bin eher der Hardware-Nerd).
 
 ### <ins>Warum kein Hardware Controller:</ins>
 Ich hatte zuvor den Hardware Controller OC200 sowie den Hardware Controller OC300 im aktiven Einsatz.
@@ -27,18 +28,18 @@ Was z.B. bei älterer Hardware bedeutet, dass neue Funktionen ausbleiben oder so
 Mein Hauptargument ist, dass ich neue Hardware Controller teuer bezahle und bei den Hardwareressourcen bereits beim Kauf an einer Grenze angekommen bin.
 
 ## Die einzelnen Skripte:
-### <ins>Script 1 - Installationsskript:</ins>
+### <ins>Skript 1 - Installationsskript:</ins>
 Das Installationsskript installiert den Omada SDN Controller ab Version 6 auf ein neues System. Es beinhaltet die benötigten Abhängigkeiten (openssh-server, openjdk-17-jre-headless, jsvc, curl, gnupg2, wget), installiert die benötigte Datenbank MongoDB 8.0 und startet alle Dienste. Somit ist nach der Installation nur noch der Zugriff über den Browser notwendig.
 
-### <ins>Script 2 - Updateskript:</ins>
+### <ins>Skript 2 - Updateskript:</ins>
 Das Updateskript setzt voraus, dass der Omada SDN Controller v6 bereits lauffähig auf dem System installiert ist. Das Script stoppt und überprüft den laufenden Prozess des Omada SDN Controller, startet das Update auf die neue gewünschte Version und startet danach den Omada SDN Controller neu.
 
-### <ins>Script 3 - BETA-Updateskript:</ins>
+### <ins>Skript 3 - BETA-Updateskript:</ins>
 Das BETA-Updateskript setzt ebenfalls voraus, dass der Omada SDN Controller v6 bereits lauffähig auf dem System installiert ist. Das Script stoppt und überprüft den laufenden Prozess des Omada SDN Controller, startet das Update auf die neue gewünschte BETA-Version und startet danach den Omada SDN Controller neu.
 Da Betaversionen allerdings immer als ein gepacktes Archiv (ich nutze immer die Zip-Archive) vorhanden ist, ist es hier nötig dieses Archiv vor der Installation zu entpacken. Dieser Vorgang wird automatisch innerhalb des Skriptes dabei erledigt.
 
 > [!WARNING]
-> ## Warum Script 2 und Script 3 separat:
+> ## Warum Skript 2 und Skript 3 separat:
 > Wer BETA-Versionen einsetzt und testet nimmt das Risiko auf sich, dass es sich bei einer Betaversion zwar um eine lauffähige Version handelt,
 > allerdings
 >
@@ -72,8 +73,8 @@ Für die Installation von Ubuntu 22.04 gibt es im Netzt bereits genügend Anleit
 Ich bin aber gerne bereit, bei Bedarf eine Schnellanleitung für die Installation auszuarbeiten.
 
 ## Vorgehensweise:
-Für jedes Script muss auf dem System eine Datei angelegt und ausführbar gemacht werden. Wer noch keinen SSH Server auf dem System laufen hat, kann das ganze natürlich mit einem angeschlossenem Monitor und einer angeschlossenen Tastatur direkt am System erledigen.
-Der OpenSSH Server wird automatisch mit dem Script 1 installiert und ermöglicht somit auch einen zukünftig einen Fernzugriff auf das Terminal.
+Für jedes Skript muss auf dem System eine Datei angelegt und ausführbar gemacht werden. Wer noch keinen SSH Server auf dem System laufen hat, kann das ganze natürlich mit einem angeschlossenem Monitor und einer angeschlossenen Tastatur direkt am System erledigen.
+Der OpenSSH Server wird automatisch mit dem Skript 1 installiert und ermöglicht somit auch einen zukünftig einen Fernzugriff auf das Terminal.
 
 Ich setze also hier voraus, dass irgendwie auf das Systemterminal zugegriffen werden kann, neben dem Root-Nutzer auch ein normaler Benutzer angelegt ist (das passiert bereits bei der Installation von Ubuntu 22.04) und der normale Benutzer bereits zur sudo-Gruppe gehört.
 Fehlen die Rechte für die sudo-Gruppe oder ist sudo nicht installiert, sollte dies im Vorfeld nachgeholt werden (bei Ubuntu 22.04 hatte ich dies noch nicht).
@@ -102,14 +103,14 @@ sudo apt update && sudo apt upgrade -y
 Nun werden die Skripte angelegt und ausführbar gemacht. Dies ist mit 3x Kopieren und 3x Einfügen je Script schnell erledigt.
 Wenn das Beta-Updateskript nicht benötigt wird, ist schneller am Ziel. Jetzt aber mal Schritt für Schritt.
 
-#### <ins>Script 1 - Installationsskript:</ins>
+#### <ins>Skript 1 - Installationsskript:</ins>
 Das Installationsskript hat die Aufgabe den Omada SDN Controller v6 mit allen benötigten Abhängigkeiten zu installieren.
 
 Als erstes erstellen wir das Installationsskript
 ```bash
 sudo nano omada-install.sh
 ```
-Den Inhalt von Script-1 komplett kopieren und in die erstellte Datei einfügen.
+Den Inhalt von Skript-1 komplett kopieren und in die erstellte Datei einfügen.
 Mit Strg+o speichern und mit Strg+x die Datei schließen.
 
 Ausführbar machen des Installationsskriptes
@@ -130,14 +131,14 @@ sudo ./omada-install.sh
 > sudo ./omada-install.sh https://static.tp-link.com/upload/software/2025/202510/20251031/omada_v6.0.0.24_linux_x64_20251027202535.deb
 > ```
 
-#### <ins>Script 2 - Updateskript:</ins>
+#### <ins>Skript 2 - Updateskript:</ins>
 Das Updateskript hat die Aufgabe den Omada SDN Controller v6 auf die gewünschte Version (z.B. von v6.0.0.24 auf v6.0.0.25) zu aktualisieren.
 
 Als erstes erstellen wir das Updateskript
 ```bash
 sudo nano omada-update.sh
 ```
-Den Inhalt von Script-2 komplett kopieren und in die erstellte Datei einfügen.
+Den Inhalt von Skript-2 komplett kopieren und in die erstellte Datei einfügen.
 Mit Strg+o speichern und mit Strg+x die Datei schließen.
 
 Ausführbar machen des Updateskriptes
@@ -158,14 +159,14 @@ sudo ./omada-update.sh
 > sudo ./omada-update.sh https://static.tp-link.com/upload/software/2025/202512/20251203/omada_v6.0.0.25_linux_x64_20251120205747.deb
 > ```
 
-#### <ins>Script 3 - BETA-Updateskript:</ins>
+#### <ins>Skript 3 - BETA-Updateskript:</ins>
 Das BETA-Updateskript hat die Aufgabe den Omada SDN Controller v6 auf die gewünschte Beta-Version (z.B. von v6.0.0.25 auf v6.0.0.25) zu aktualisieren.
 Als erstes erstellen wir das Updateskript
 ```bash
 sudo nano omada-update-beta.sh
 ```
 
-Den Inhalt von Script-3 komplett kopieren und in die erstellte Datei einfügen.
+Den Inhalt von Skript-3 komplett kopieren und in die erstellte Datei einfügen.
 Mit Strg+o speichern und mit Strg+x die Datei schließen.
 
 Ausführbar machen des Updateskriptes
@@ -214,3 +215,7 @@ sudo ./omada-update-beta.sh
 > ```bash
 > sudo ./omada-update-beta.sh https://static.tp-link.com/upload/beta/2026/202601/20260109/Omada_Network_Application_v6.1.0.18_linux_x64_20260109092432.deb.zip
 > ```
+
+[!IMPORTANT]
+> HERZLICHEN GLÜCKWUNSCH
+> Wenn wir hier unten angekommen sind, sollten wir nun einen frisch aufgesetzten und lauffähigen Omada SDN Controller v6 haben und zukünftige Aktualisierungen schnell erledigen können.
