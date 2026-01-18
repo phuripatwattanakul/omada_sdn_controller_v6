@@ -179,7 +179,7 @@ sudo ./omada-update-beta.sh
 ```
 
 > [!TIP]
-> Den Downloadlink für den aktuellen [Omada SDN Controller](https://community.tp-link.com/en/business/forum/582) finden wir im TP-Link Forum.  
+> Den Downloadlink für den aktuellen [Omada SDN Controller Beta-Version](https://community.tp-link.com/en/business/forum/582) finden wir im TP-Link Forum.  
 > Hier ist es jetzt dringend erforderlich, genau auf die Bezeichnung zu achten.  
 > Denn der Omada SDN Controller wird hier als *``Omada Network Application``* bezeichnet.  
 >   
