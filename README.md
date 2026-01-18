@@ -216,6 +216,6 @@ sudo ./omada-update-beta.sh
 > sudo ./omada-update-beta.sh https://static.tp-link.com/upload/beta/2026/202601/20260109/Omada_Network_Application_v6.1.0.18_linux_x64_20260109092432.deb.zip
 > ```
 
-[!IMPORTANT]
+> [!IMPORTANT]
 > HERZLICHEN GLÜCKWUNSCH
 > Wenn wir hier unten angekommen sind, sollten wir nun einen frisch aufgesetzten und lauffähigen Omada SDN Controller v6 haben und zukünftige Aktualisierungen schnell erledigen können.
