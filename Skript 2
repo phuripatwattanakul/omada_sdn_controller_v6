@@ -1,0 +1,67 @@
+#!/bin/bash
+
+# Installationsskript zur Installation des TP-Link Omada SDN Controllers Version v6 mit den Abhängigkeiten
+# Aktualisiert für die Kompatibilität mit Ubuntu 22.04
+#
+# Das Skript-Set besteht aus 3 Teilen.
+# 1. Das Installationsskript zur Installation des TP-Link Omada SDN Controller mit den Abhängigkeiten
+# 2. Das Updateskript, um den Omada SDN Controller einfacher zu aktualisieren
+# 3. Das Beta-Updateskript, um den Omada SDN Controller auf eine Betaversion zu aktualisieren
+
+set -e  # Bei einem Fehler beenden
+
+# Funktion zur Anzeige von Meldungen
+log() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1"
+}
+
+# Überprüfung, ob das Skript als Root ausgeführt wird
+if [ "$(id -u)" -ne 0 ]; then
+    log "Dieses Skript muss als Root ausgeführt werden. Bitte benutze sudo."
+    exit 1
+fi
+
+log "Starte die Aktualisierung des Omada SDN Controller..."
+
+# Anhalten des Omada SDN Controller
+log "Der Vorgang, um den laufenden Omada SDN Controller anzuhalten wird gestartet..."
+tpeap stop
+
+# Status des Omada SDN Conroller prüfen
+log "Um einen Fehler auszuschließen, wird der Status des Omada SDN Controller erneut geprüft..."
+tpeap status
+
+# Download-URL des Omada SDN Controller anfordern
+if [ "$#" -ne 1 ]; then
+  log "Beim Starten des Skriptes muss die Download-URL deiner gewünschten Omada SDN Controller Version angegeben werden"
+  log "Das Skript z.B. mit sudo ./omada-update.sh https://static.tp-link.com/upload/software/2025/202512/20251203/omada_v6.0.0.25_linux_x64_20251120205747.deb starten"
+  exit 1
+fi
+
+OMADA_URL=$1
+
+# Herunterladen des Omada SDN Controller Updates
+log "Herunterladen des gewünschten Omada SDN Controller..."
+OMADA_DEB="/tmp/omada_controller_update.deb"
+
+# Verschieben und Umbennenen der Omada SDN Controller
+log "Der Downloadvorgang wird einen Moment dauern..."
+wget -O "$OMADA_DEB" "$OMADA_URL"
+
+# Starte Update des Omada SDN Controller
+log "Der Aktualisierungsvorgang des Omada SDN Controller wird gestartet..."
+apt install -y "$OMADA_DEB"
+
+#Starte Omada SDN Controller
+log "Zur Sicherheit Starten wir den Omada SDN Controller gesondert (Es kam schon vor, dass nach dem Update der Omada SDN Controller nicht selbständig gestartet ist)..."
+tpeap start
+
+# Omada SDN Controller Status prüfen
+log "Letze Statusprüfung, dass der Omada SDN Controller funktioniert..."
+tpeap status
+
+log "Omada SDN Controller wurde erfolgreich aktualisiert!"
+log "Du kannst mit http://$(hostname -I | awk '{print $1}'):8088 auf den Controller zugreifen."
+log "Sollte der Omada SDN Controller nicht erreichbar sein, überprüfe für mehr Informationen die Protokolle unter /opt/tplink/EAPController/logs/ ."
+
+log "Der Aktualisierungsvorgang des Omada SDN Controller ist abgeschlossen."
