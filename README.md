@@ -68,6 +68,7 @@ Bei mir aktiv im Einsatz ist das DreamQuest Mini Plus (N95) mit 12 GB LPDDR 5 Ra
 
 ### <ins>Software:</ins>
  - Ubuntu 22.04
+ - Ubuntu 24.04
 
 Für die Installation von Ubuntu 22.04 gibt es im Netzt bereits genügend Anleitungen, daher werde ich hier nicht darauf eingehen.
 Ich bin aber gerne bereit, bei Bedarf eine Schnellanleitung für die Installation auszuarbeiten.
