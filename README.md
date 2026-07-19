@@ -58,7 +58,7 @@ Die hier aufgelisteten Hardwaresysteme setze ich selbst bei meinen Tests ein. Si
 - Raspberry Pi 4 - 4 GB und 8 GB - MicroSD 32 GB und höher
 - Raspberry Pi 5 - 8 GB und 16 GB - MicroSD 32 GB oder NVME M.2 SSD (z.B. WD Red SN700 250 GB) und höher
 - DreamQuest Mini Plus (N95) - 8 GB und 12 GB - NVME M.2 SSD (z.B. WD Red SN700 250 GB) und höher
-- Lenovo ThinkCentre M710q, M910q, M910x (i3-6100T 2/4, i5-6500T 4/4, i7-7700T 4/8) - 8 GB bis max. 32 GB - SATA SSD (z.B. WD Red SA500 500 GB) oder NVME M.2 SSD (z.B. WD Red SN 250 GB) und höher
+- Lenovo ThinkCentre M710q, M910q, M910x (i3-6100T 2/4, i5-6500T 4/4, i7-7700T 4/8) - 8 GB bis max. 32 GB - SATA SSD (z.B. WD Red SA500 500 GB) oder NVME M.2 SSD (z.B. WD Red SN700 250 GB) und höher
 
 Ich habe natürlich noch viele weitere Systeme z.B. das NUC DN2820FYK mit 8 GB aus dem Jahr 2014, um zu testen was darauf noch lauffähig ist (Omada SDN Controller v6 mit Windows 10 ist lauffähig, mir allerdings doch etwas zu träge) und setze diese auch weiterhin als Testsysteme ein.
 Für total überdimensionierte Tests setze ich auch ein System mit einem Ultra 9 Prozessor 285K, 128 GB DDR-5 RAM und einer NVME M.2 SSD WD SN700 2 TB ein (dieses System ist natürlich bezüglich des Stromverbrauches absolut nicht empfehlenswert).
