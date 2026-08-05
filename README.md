@@ -17,7 +17,8 @@ Entstanden sind daher 2 Skripte für die Installation und Aktualisierung.
 Ein drittes Skript kam hinzu, da ich auch sehr gerne die zukünftige Neuerungen in Betaversionen teste.
 
 Jeglichen Installationsaufwand auf einem neuen Hardwaresystem wollte ich so schnell wie möglich und mit wenig Aufwand erledigen können,
-auch wenn ich selbst kein Linux-Profi bin und vom Coden so gut wie keine Ahnung habe (Ich bin eher der Hardware-Nerd).
+daher richtet sich diese Anleitung bewusst an Anwender, die keine Linux-Experten sind.
+Deshalb erkläre ich jeden Schritt möglichst einfach und nachvollziehbar.
 
 ### <ins>Warum kein Hardware Controller:</ins>
 Ich hatte zuvor den Hardware Controller OC200 sowie den Hardware Controller OC300 im aktiven Einsatz.
