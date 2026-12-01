@@ -1,4 +1,4 @@
-#01.12.2026
+# 01.12.2026
 - Vollständige Überarbeitung des README-Textes sowie der Skripte 1, 2 und 3.
 - Anpassung an die geänderten Softwarevoraussetzungen des Omada SDN Controllers ab Version 6.4.
 - Automatische Ermittlung und Installation der benötigten Java-Version (Java 17 für Omada v6.3 und Java 21 für Omada v6.4).
@@ -18,8 +18,8 @@
 - Durchführung von insgesamt 417 bestandenen praktischen Einzelprüfungen und 30 zusätzlichen lokalen Abschlussprüfungen.
 - Bereitstellung als Veröffentlichungskandidat RC1 für Ubuntu 24.04 LTS (amd64). Ubuntu 22.04, ARM64, die direkte Neuinstallation von Omada v6.4 sowie der Cluster- und Hot-Standby-Betrieb sind für diese Skriptgeneration noch nicht praktisch abgenommen.
 
-#24.01.2026
+# 24.01.2026
 - Änderung des README-Textes sowie der Skripte 1, 2 und 3, um die Lauffähigkeit und Softwarevoraussetzungen unter Ubuntu 24.04 hinzuzufügen.
 
-#18.01.2026
+# 18.01.2026
 - Erstveröffentlichung des README-Textes sowie der Skripte 1, 2 und 3 als Vorlage für die Installation und Aktualisierung des Omada SDN Controllers v6 unter Ubuntu 22.04.
